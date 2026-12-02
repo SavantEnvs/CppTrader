@@ -1,0 +1,12 @@
+project: savantenvs/CppTrader
+target: itch_market_manager
+duration: 1200
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/itch_market_manager/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem-fuzz/bin/fuzz_itch_market_manager
+    libfuzzer: true
+    timeout: 5

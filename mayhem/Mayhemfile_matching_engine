@@ -1,0 +1,13 @@
+project: savantenvs/CppTrader
+target: matching_engine
+duration: 1200
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/matching_engine/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem-fuzz/bin/fuzz_matching_engine
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/matching_engine/matching_engine.dict
